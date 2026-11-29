@@ -32,17 +32,24 @@
         </div>
 
         <div class="custom-time-group">
-          <input type="number" id="custom-minutes" placeholder="분 직접 입력 (예: 40)">
+          <input type="number" id="custom-minutes" min="1" max="180" placeholder="분 직접 입력 (1~180)">
           <button id="set-time-btn" class="btn btn-dark" type="button">시간 설정</button>
         </div>
+        <p id="timer-feedback" class="feedback-msg" aria-live="polite"></p>
       </section>
 
       <section class="card todo-card">
-        <h2>오늘의 할 일</h2>
+        <div class="todo-header">
+          <h2>오늘의 할 일</h2>
+          <span id="todo-stats" class="todo-stats">총 0개 · 완료 0개</span>
+        </div>
+
         <div class="todo-input-group">
-          <input type="text" id="todo-input" placeholder="할 일을 입력하세요">
+          <input type="text" id="todo-input" maxlength="60" placeholder="할 일을 입력하고 Enter를 누르세요">
           <button id="add-todo-btn" class="btn btn-primary" type="button">추가</button>
         </div>
+        <p id="todo-feedback" class="feedback-msg" aria-live="polite"></p>
+
         <ul id="todo-list" class="todo-list"></ul>
       </section>
     </main>
