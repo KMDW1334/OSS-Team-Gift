@@ -7,21 +7,30 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>뽀모도로 타이머 & 오늘의 할 일</h1>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>🍅 뽀모도로 & 오늘의 할 일</h1>
+      <p class="subtitle">집중 시간을 관리하고 오늘의 목표를 달성해보세요</p>
+    </header>
 
-  <div>
-    <h2>타이머</h2>
-    <div id="timer">25:00</div>
-    <button id="start-btn">시작</button>
-  </div>
+    <main class="main-content">
+      <section class="card timer-card">
+        <h2>집중 타이머</h2>
+        <div id="timer" class="timer-display">25:00</div>
+        <div class="control-group">
+          <button id="start-btn" class="btn btn-primary" type="button">시작</button>
+        </div>
+      </section>
 
-  <hr>
-
-  <div>
-    <h2>오늘의 할 일</h2>
-    <input type="text" id="todo-input" placeholder="할 일을 입력하세요">
-    <button id="add-todo-btn">추가</button>
-    <ul id="todo-list"></ul>
+      <section class="card todo-card">
+        <h2>오늘의 할 일</h2>
+        <div class="todo-input-group">
+          <input type="text" id="todo-input" placeholder="할 일을 입력하세요">
+          <button id="add-todo-btn" class="btn btn-primary" type="button">추가</button>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+    </main>
   </div>
 
   <script src="js/script.js"></script>
