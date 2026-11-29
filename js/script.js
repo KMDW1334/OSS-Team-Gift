@@ -24,16 +24,20 @@ const todoList = document.getElementById('todo-list');
 const todoStats = document.getElementById('todo-stats');
 const todoFeedback = document.getElementById('todo-feedback');
 
+function updateThemeButtonLabel(isDark) {
+  themeToggleBtn.textContent = isDark ? '☀️ 라이트 모드' : '🌙 다크 모드';
+}
+
 function initTheme() {
-  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-  if (savedTheme === 'dark') {
-    document.body.classList.add('dark-mode');
-  }
+  const isDark = localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+  document.body.classList.toggle('dark-mode', isDark);
+  updateThemeButtonLabel(isDark);
 }
 
 themeToggleBtn.addEventListener('click', () => {
   const isDark = document.body.classList.toggle('dark-mode');
   localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+  updateThemeButtonLabel(isDark);
 });
 
 function loadTodos() {
