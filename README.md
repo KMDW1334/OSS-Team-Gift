@@ -36,7 +36,7 @@ OSS-Team-Gift/
 │   └── script.js    # 타이머 제어, 할 일 CRUD, localStorage, 예외 처리 로직
 └── README.md        # 프로젝트 소개 및 협업 기록 문서
 
-👥 팀원 소개 및 역할 분담
+## 👥 팀원 소개 및 역할 분담
 프로필	GitHub ID	담당 역할 및 주요 기여 내역
 팀원 A	@KMDW1334	• 저장소 초기 환경(Labels, Milestones, Projects) 구축 및 v0.1 프로토타입 생성
 • 타이머 제어(일시정지/초기화/프리셋/직접 설정) 기능 구현 (feat/timer-controls)
@@ -45,7 +45,7 @@ OSS-Team-Gift/
 • 할 일 체크/삭제/localStorage 연동 및 입력 예외 처리·알림음 구현 (feat/todo-and-validation)
 • GitHub Wiki(팀 협업 컨벤션 및 라운드별 회의록) 작성 및 코드 리뷰
 
-📈 버전별 발전 과정 (Changelog)
+## 📈 버전별 발전 과정 (Changelog)
 v0.1 (초기 프로토타입): 생성형 AI를 활용해 25분 시작 버튼과 단순 텍스트 추가만 가능한 순수 HTML/JS 골격 생성
 v1.0 (기본 완성):
 1라운드 (style/base-layout): 카드형 레이아웃 및 토마토 포인트 컬러 CSS 디자인 적용
