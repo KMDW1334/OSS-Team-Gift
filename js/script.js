@@ -1,435 +1,262 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-  background-color: #f4f6f8;
-  color: #212529;
-  line-height: 1.6;
-  min-height: 100vh;
-  padding: 32px 16px 48px;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.app-container {
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.app-header {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.theme-bar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 12px;
-}
-
-.theme-toggle-btn {
-  padding: 6px 14px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 20px;
-  border: 1px solid #dee2e6;
-  background-color: #ffffff;
-  color: #495057;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.theme-toggle-btn:hover {
-  background-color: #f1f3f5;
-}
-
-.app-header h1 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: #e03131;
-  margin-bottom: 6px;
-}
-
-.subtitle {
-  font-size: 0.95rem;
-  color: #868e96;
-}
-
-.main-content {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.card {
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 28px 24px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.card h2 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #343a40;
-  margin-bottom: 8px;
-  text-align: center;
-}
-
-.timer-mode {
-  text-align: center;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #fa5252;
-  margin-bottom: 14px;
-}
-
-.preset-group {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.preset-btn {
-  padding: 6px 14px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border: 1px solid #dee2e6;
-  background-color: #f8f9fa;
-  color: #495057;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.preset-btn:hover {
-  background-color: #f1f3f5;
-}
-
-.preset-btn.active {
-  background-color: #fff5f5;
-  border-color: #fa5252;
-  color: #e03131;
-}
-
-.timer-display {
-  font-size: 4rem;
-  font-weight: 800;
-  text-align: center;
-  color: #212529;
-  font-variant-numeric: tabular-nums;
-  margin: 12px 0 20px;
-}
-
-.control-group {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.btn {
-  padding: 10px 18px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn-primary {
-  background-color: #fa5252;
-  color: #ffffff;
-}
-
-.btn-primary:hover {
-  background-color: #e03131;
-}
-
-.btn-secondary {
-  background-color: #495057;
-  color: #ffffff;
-}
-
-.btn-secondary:hover {
-  background-color: #343a40;
-}
-
-.btn-outline {
-  background-color: #ffffff;
-  color: #495057;
-  border: 1px solid #ced4da;
-}
-
-.btn-outline:hover {
-  background-color: #f8f9fa;
-}
-
-.btn-dark {
-  background-color: #343a40;
-  color: #ffffff;
-}
-
-.btn-dark:hover {
-  background-color: #212529;
-}
-
-.custom-time-group {
-  display: flex;
-  gap: 8px;
-  padding-top: 16px;
-  border-top: 1px dashed #e9ecef;
-}
-
-.custom-time-group input {
-  flex: 1;
-  padding: 9px 12px;
-  font-size: 0.9rem;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
-  outline: none;
-}
-
-.custom-time-group input:focus {
-  border-color: #fa5252;
-}
-
-.feedback-msg {
-  font-size: 0.84rem;
-  color: #e03131;
-  min-height: 20px;
-  margin-top: 6px;
-}
-
-.todo-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.todo-header h2 {
-  margin-bottom: 0;
-  text-align: left;
-}
-
-.todo-stats {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #868e96;
-}
-
-.todo-input-group {
-  display: flex;
-  gap: 8px;
-}
-
-.todo-input-group input {
-  flex: 1;
-  padding: 10px 14px;
-  font-size: 0.95rem;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-.todo-input-group input:focus {
-  border-color: #fa5252;
-}
-
-.todo-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.todo-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  transition: background-color 0.2s ease;
-}
-
-.todo-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1;
-  cursor: pointer;
-  word-break: break-word;
-}
-
-.todo-checkbox {
-  width: 18px;
-  height: 18px;
-  accent-color: #fa5252;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.todo-text {
-  font-size: 0.95rem;
-  color: #343a40;
-}
-
-.todo-item.completed .todo-text {
-  text-decoration: line-through;
-  color: #adb5bd;
-}
-
-.delete-todo-btn {
-  padding: 5px 10px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #fa5252;
-  background-color: #fff5f5;
-  border: 1px solid #ffc9c9;
-  border-radius: 6px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-
-.delete-todo-btn:hover {
-  background-color: #fa5252;
-  color: #ffffff;
-}
-
-.empty-todo {
-  text-align: center;
-  padding: 20px 12px;
-  font-size: 0.9rem;
-  color: #adb5bd;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-}
-
-/* 다크모드 테마 스타일 */
-body.dark-mode {
-  background-color: #181a1b;
-  color: #f1f3f5;
-}
-
-body.dark-mode .app-header h1 {
-  color: #ff6b6b;
-}
-
-body.dark-mode .subtitle,
-body.dark-mode .todo-stats {
-  color: #5c636a;
-}
-
-body.dark-mode .theme-toggle-btn {
-  background-color: #25282a;
-  border-color: #3e4446;
-  color: #e9ecef;
-}
-
-body.dark-mode .theme-toggle-btn:hover {
-  background-color: #343a40;
-}
-
-body.dark-mode .card {
-  background-color: #222527;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-body.dark-mode .card h2,
-body.dark-mode .timer-display {
-  color: #f8f9fa;
-}
-
-body.dark-mode .timer-mode {
-  color: #ff8787;
-}
-
-body.dark-mode .preset-btn {
-  background-color: #2c3034;
-  border-color: #3e4446;
-  color: #ced4da;
-}
-
-body.dark-mode .preset-btn.active {
-  background-color: #3b2325;
-  border-color: #ff6b6b;
-  color: #ff8787;
-}
-
-body.dark-mode .btn-outline {
-  background-color: #2c3034;
-  border-color: #495057;
-  color: #e9ecef;
-}
-
-body.dark-mode .btn-outline:hover {
-  background-color: #343a40;
-}
-
-body.dark-mode .btn-dark {
-  background-color: #495057;
-}
-
-body.dark-mode .btn-dark:hover {
-  background-color: #868e96;
-}
-
-body.dark-mode .custom-time-group {
-  border-top-color: #343a40;
-}
-
-body.dark-mode .custom-time-group input,
-body.dark-mode .todo-input-group input {
-  background-color: #181a1b;
-  border-color: #3e4446;
-  color: #f8f9fa;
-}
-
-body.dark-mode .custom-time-group input:focus,
-body.dark-mode .todo-input-group input:focus {
-  border-color: #ff6b6b;
-}
-
-body.dark-mode .feedback-msg {
-  color: #ff8787;
-}
-
-body.dark-mode .todo-item,
-body.dark-mode .empty-todo {
-  background-color: #2c3034;
-}
-
-body.dark-mode .todo-text {
-  color: #e9ecef;
-}
-
-body.dark-mode .todo-item.completed .todo-text {
-  color: #6c757d;
-}
-
-body.dark-mode .delete-todo-btn {
-  background-color: #3b2325;
-  border-color: #c92a2a;
-  color: #ff8787;
-}
-
-body.dark-mode .delete-todo-btn:hover {
-  background-color: #e03131;
-  color: #ffffff;
-}
+const TODO_STORAGE_KEY = 'pomodoro_todos_v1';
+const THEME_STORAGE_KEY = 'pomodoro_theme_v1';
+
+let initialMinutes = 25;
+let timeLeft = initialMinutes * 60;
+let timerId = null;
+let todos = loadTodos();
+
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+const timerDisplay = document.getElementById('timer');
+const timerMode = document.getElementById('timer-mode');
+const focusPresetBtn = document.getElementById('focus-preset-btn');
+const breakPresetBtn = document.getElementById('break-preset-btn');
+const startBtn = document.getElementById('start-btn');
+const pauseBtn = document.getElementById('pause-btn');
+const resetBtn = document.getElementById('reset-btn');
+const customMinutesInput = document.getElementById('custom-minutes');
+const setTimeBtn = document.getElementById('set-time-btn');
+const timerFeedback = document.getElementById('timer-feedback');
+
+const todoInput = document.getElementById('todo-input');
+const addTodoBtn = document.getElementById('add-todo-btn');
+const todoList = document.getElementById('todo-list');
+const todoStats = document.getElementById('todo-stats');
+const todoFeedback = document.getElementById('todo-feedback');
+
+function initTheme() {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+}
+
+themeToggleBtn.addEventListener('click', () => {
+  const isDark = document.body.classList.toggle('dark-mode');
+  localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+});
+
+function loadTodos() {
+  try {
+    const saved = localStorage.getItem(TODO_STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveTodos() {
+  localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todos));
+}
+
+function playAlarmSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    const ctx = new AudioCtx();
+    const beepTimes = [0, 0.25, 0.5];
+
+    beepTimes.forEach((offset) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime + offset);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + 0.18);
+    });
+  } catch (error) {
+    // 오디오 재생이 제한된 브라우저 환경 예외 무시
+  }
+}
+
+function updateTimerDisplay() {
+  const minutes = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+  const seconds = String(timeLeft % 60).padStart(2, '0');
+  const formatted = `${minutes}:${seconds}`;
+  timerDisplay.textContent = formatted;
+
+  if (timerId !== null) {
+    document.title = `(${formatted}) 뽀모도로 & 오늘의 할 일`;
+  } else {
+    document.title = '뽀모도로 타이머 & 오늘의 할 일';
+  }
+}
+
+function stopTimer() {
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  updateTimerDisplay();
+}
+
+function setTimerMinutes(minutes, modeText) {
+  stopTimer();
+  initialMinutes = minutes;
+  timeLeft = initialMinutes * 60;
+  timerMode.textContent = modeText;
+  timerFeedback.textContent = '';
+  updateTimerDisplay();
+}
+
+focusPresetBtn.addEventListener('click', () => {
+  focusPresetBtn.classList.add('active');
+  breakPresetBtn.classList.remove('active');
+  setTimerMinutes(25, '🔥 집중 모드 (25분)');
+});
+
+breakPresetBtn.addEventListener('click', () => {
+  breakPresetBtn.classList.add('active');
+  focusPresetBtn.classList.remove('active');
+  setTimerMinutes(5, '☕ 휴식 모드 (5분)');
+});
+
+startBtn.addEventListener('click', () => {
+  if (timerId !== null || timeLeft <= 0) return;
+  timerFeedback.textContent = '';
+
+  timerId = setInterval(() => {
+    if (timeLeft > 0) {
+      timeLeft--;
+      updateTimerDisplay();
+
+      if (timeLeft === 0) {
+        stopTimer();
+        timerMode.textContent = '🎉 목표 시간 달성! 수고하셨습니다!';
+        document.title = '⏰ 시간 종료! - 뽀모도로 타이머';
+        playAlarmSound();
+      }
+    }
+  }, 1000);
+
+  updateTimerDisplay();
+});
+
+pauseBtn.addEventListener('click', () => {
+  stopTimer();
+});
+
+resetBtn.addEventListener('click', () => {
+  stopTimer();
+  timeLeft = initialMinutes * 60;
+  timerFeedback.textContent = '';
+  updateTimerDisplay();
+});
+
+function handleCustomTimeSet() {
+  const rawValue = customMinutesInput.value.trim();
+  const customMinutes = Number(rawValue);
+
+  if (!rawValue || !Number.isInteger(customMinutes) || customMinutes < 1 || customMinutes > 180) {
+    timerFeedback.textContent = '⚠️ 1분에서 180분 사이의 정수를 입력해주세요.';
+    customMinutesInput.focus();
+    return;
+  }
+
+  focusPresetBtn.classList.remove('active');
+  breakPresetBtn.classList.remove('active');
+  setTimerMinutes(customMinutes, `⏱️ 사용자 설정 (${customMinutes}분)`);
+  customMinutesInput.value = '';
+}
+
+setTimeBtn.addEventListener('click', handleCustomTimeSet);
+
+customMinutesInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    handleCustomTimeSet();
+  }
+});
+
+function renderTodos() {
+  todoList.innerHTML = '';
+
+  const completedCount = todos.filter((todo) => todo.completed).length;
+  todoStats.textContent = `총 ${todos.length}개 · 완료 ${completedCount}개`;
+
+  if (todos.length === 0) {
+    const emptyItem = document.createElement('li');
+    emptyItem.className = 'empty-todo';
+    emptyItem.textContent = '아직 등록된 할 일이 없습니다. 오늘의 목표를 추가해보세요!';
+    todoList.appendChild(emptyItem);
+    return;
+  }
+
+  todos.forEach((todo) => {
+    const li = document.createElement('li');
+    li.className = `todo-item${todo.completed ? ' completed' : ''}`;
+
+    const label = document.createElement('label');
+    label.className = 'todo-label';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.className = 'todo-checkbox';
+    checkbox.checked = todo.completed;
+    checkbox.addEventListener('change', () => {
+      todo.completed = checkbox.checked;
+      saveTodos();
+      renderTodos();
+    });
+
+    const span = document.createElement('span');
+    span.className = 'todo-text';
+    span.textContent = todo.text;
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'delete-todo-btn';
+    deleteBtn.textContent = '삭제';
+    deleteBtn.addEventListener('click', () => {
+      todos = todos.filter((item) => item.id !== todo.id);
+      saveTodos();
+      renderTodos();
+    });
+
+    label.appendChild(checkbox);
+    label.appendChild(span);
+    li.appendChild(label);
+    li.appendChild(deleteBtn);
+    todoList.appendChild(li);
+  });
+}
+
+function addTodo() {
+  const trimmedText = todoInput.value.trim();
+
+  if (!trimmedText) {
+    todoFeedback.textContent = '⚠️ 할 일 내용을 입력해주세요.';
+    todoInput.focus();
+    return;
+  }
+
+  todoFeedback.textContent = '';
+  todos.push({
+    id: Date.now(),
+    text: trimmedText,
+    completed: false
+  });
+
+  saveTodos();
+  renderTodos();
+  todoInput.value = '';
+  todoInput.focus();
+}
+
+addTodoBtn.addEventListener('click', addTodo);
+
+todoInput.addEventListener('keydown', (event) => {
+  if (event.isComposing) return;
+  if (event.key === 'Enter') {
+    addTodo();
+  }
+});
+
+initTheme();
+updateTimerDisplay();
+renderTodos();
