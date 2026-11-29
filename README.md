@@ -35,21 +35,25 @@ OSS-Team-Gift/
 ├── js/
 │   └── script.js    # 타이머 제어, 할 일 CRUD, localStorage, 예외 처리 로직
 └── README.md        # 프로젝트 소개 및 협업 기록 문서
+```
+
+---
 
 ## 👥 팀원 소개 및 역할 분담
-프로필	GitHub ID	담당 역할 및 주요 기여 내역
-팀원 A	@KMDW1334	• 저장소 초기 환경(Labels, Milestones, Projects) 구축 및 v0.1 프로토타입 생성
-• 타이머 제어(일시정지/초기화/프리셋/직접 설정) 기능 구현 (feat/timer-controls)
-• 다크모드 테마 구현 및 최종 README.md 문서화, GitHub Pages 배포 (style/dark-mode)
-팀원 B	@Drifter0721	• 시맨틱 마크업 구조화 및 기본 카드형 UI 디자인 적용 (style/base-layout)
-• 할 일 체크/삭제/localStorage 연동 및 입력 예외 처리·알림음 구현 (feat/todo-and-validation)
-• GitHub Wiki(팀 협업 컨벤션 및 라운드별 회의록) 작성 및 코드 리뷰
+
+| 프로필 | GitHub ID | 담당 역할 및 주요 기여 내역 |
+| :--- | :--- | :--- |
+| 팀원 A | [@KMDW1334](https://github.com/KMDW1334) | • 저장소 초기 환경(Labels, Milestones, Projects) 구축 및 v0.1 프로토타입 생성<br>• 타이머 제어(일시정지/초기화/프리셋/직접 설정) 기능 구현 (`feat/timer-controls`)<br>• 다크모드 테마 구현 및 최종 README.md 문서화, GitHub Pages 배포 (`style/dark-mode`) |
+| 팀원 B | [@Drifter0721](https://github.com/Drifter0721) | • 시맨틱 마크업 구조화 및 기본 카드형 UI 디자인 적용 (`style/base-layout`)<br>• 할 일 체크/삭제/localStorage 연동 및 입력 예외 처리·알림음 구현 (`feat/todo-and-validation`)<br>• GitHub Wiki(팀 협업 컨벤션 및 라운드별 회의록) 작성 및 코드 리뷰 |
+
+---
 
 ## 📈 버전별 발전 과정 (Changelog)
-v0.1 (초기 프로토타입): 생성형 AI를 활용해 25분 시작 버튼과 단순 텍스트 추가만 가능한 순수 HTML/JS 골격 생성
-v1.0 (기본 완성):
-1라운드 (style/base-layout): 카드형 레이아웃 및 토마토 포인트 컬러 CSS 디자인 적용
-2라운드 (feat/timer-controls): 일시정지, 초기화, 집중/휴식 프리셋, 분 단위 직접 설정 추가
-3라운드 (feat/todo-and-validation): 할 일 완료/삭제/localStorage 저장, 입력값 예외 처리 및 Web Audio 종료 알림음 구현
-v2.0 (최종 완성):
-4라운드 (style/dark-mode): 다크모드 테마 지원, 코드 리뷰 피드백 기반 명도 대비/동적 버튼 개선, README.md·Wiki 문서화 및 GitHub Pages 배포 완료
+
+- **v0.1 (초기 프로토타입):** 생성형 AI를 활용해 25분 시작 버튼과 단순 텍스트 추가만 가능한 순수 HTML/JS 골격 생성
+- **v1.0 (기본 완성):**
+  - **1라운드 (`style/base-layout`):** 카드형 레이아웃 및 토마토 포인트 컬러 CSS 디자인 적용
+  - **2라운드 (`feat/timer-controls`):** 일시정지, 초기화, 집중/휴식 프리셋, 분 단위 직접 설정 추가
+  - **3라운드 (`feat/todo-and-validation`):** 할 일 완료/삭제/`localStorage` 저장, 입력값 예외 처리 및 Web Audio 종료 알림음 구현
+- **v2.0 (최종 완성):**
+  - **4라운드 (`style/dark-mode`):** 다크모드 테마 지원, 코드 리뷰 피드백 기반 명도 대비/동적 버튼 개선, `README.md`·Wiki 문서화 및 GitHub Pages 배포 완료
