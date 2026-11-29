@@ -1,10 +1,12 @@
 const TODO_STORAGE_KEY = 'pomodoro_todos_v1';
+const THEME_STORAGE_KEY = 'pomodoro_theme_v1';
 
 let initialMinutes = 25;
 let timeLeft = initialMinutes * 60;
 let timerId = null;
 let todos = loadTodos();
 
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
 const timerDisplay = document.getElementById('timer');
 const timerMode = document.getElementById('timer-mode');
 const focusPresetBtn = document.getElementById('focus-preset-btn');
@@ -21,6 +23,22 @@ const addTodoBtn = document.getElementById('add-todo-btn');
 const todoList = document.getElementById('todo-list');
 const todoStats = document.getElementById('todo-stats');
 const todoFeedback = document.getElementById('todo-feedback');
+
+function updateThemeButtonLabel(isDark) {
+  themeToggleBtn.textContent = isDark ? '☀️ 라이트 모드' : '🌙 다크 모드';
+}
+
+function initTheme() {
+  const isDark = localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+  document.body.classList.toggle('dark-mode', isDark);
+  updateThemeButtonLabel(isDark);
+}
+
+themeToggleBtn.addEventListener('click', () => {
+  const isDark = document.body.classList.toggle('dark-mode');
+  localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+  updateThemeButtonLabel(isDark);
+});
 
 function loadTodos() {
   try {
@@ -243,5 +261,6 @@ todoInput.addEventListener('keydown', (event) => {
   }
 });
 
+initTheme();
 updateTimerDisplay();
 renderTodos();
